@@ -21,6 +21,8 @@ type Dialog =
   | { type: 'shortcuts' }
   | null
 
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+
 const THEME_ICONS = { light: '☀', dark: '☾', system: '◐' } as const
 const THEME_LABELS = { light: 'claro', dark: 'escuro', system: 'do sistema' } as const
 
@@ -95,7 +97,7 @@ export default function App() {
               {selectedProject?.name ?? 'Todas as tarefas'}
             </h1>
             <small>
-              {visibleTasks.filter((t) => t.status !== 'done').length} pendente(s) · {visibleTasks.length} no total
+              {plural(visibleTasks.filter((t) => t.status !== 'done').length, 'pendente', 'pendentes')} · {visibleTasks.length} no total
             </small>
           </div>
           <div className="topbar__actions">

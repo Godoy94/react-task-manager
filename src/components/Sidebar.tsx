@@ -73,7 +73,7 @@ export function Sidebar({ open, onClose, onNewProject, onEditProject, onShowShor
         <div className="sidebar__footer">
           {overdueCount > 0 && (
             <p className="overdue-summary">
-              ⚠ {overdueCount} tarefa(s) atrasada(s)
+              ⚠ {overdueCount} {overdueCount === 1 ? 'tarefa atrasada' : 'tarefas atrasadas'}
             </p>
           )}
           <button type="button" className="link-btn" onClick={onShowShortcuts}>

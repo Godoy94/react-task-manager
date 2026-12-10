@@ -112,10 +112,8 @@ textarea.input { resize: vertical; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
 
 /* Toolbar */
-.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-.toolbar__filters { display: flex; gap: 8px; flex: 1; flex-wrap: wrap; }
-.toolbar__filters .input { width: auto; flex: 0 1 180px; }
-.toolbar__filters .search { flex: 1 1 240px; }
+.toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-bottom: 18px; }
+.toolbar__filters { display: grid; grid-template-columns: minmax(180px, 2fr) repeat(3, minmax(150px, 1fr)); gap: 8px; }
 .view-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 3px; }
 .view-switch button { border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
 .view-switch button.is-active { background: var(--primary-soft); color: var(--primary); }
@@ -135,7 +133,7 @@ button.tag:hover { color: var(--primary); }
 .tag--removable button { border: 0; background: none; color: inherit; cursor: pointer; font-size: 0.9rem; line-height: 1; }
 .due { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
 .due--overdue { color: var(--danger); font-weight: 700; }
-.project-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; color: var(--muted); }
+.project-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
 
 /* Kanban */
 .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
@@ -253,7 +251,7 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--primary)
   .kbd-hint { display: none; }
   .board { grid-template-columns: repeat(3, 82%); }
   .form__grid { grid-template-columns: 1fr; }
-  .toolbar__filters .input { flex: 1 1 140px; }
+  
   .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
   .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
   .table tr { border-bottom: 1px solid var(--border); padding: 10px 14px; position: relative; }
@@ -261,4 +259,10 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--primary)
   .table td::before { content: attr(data-label); font-weight: 600; color: var(--muted); font-size: 0.82rem; }
   .table .col-check { position: absolute; right: 14px; top: 10px; width: auto; }
   .table .col-check::before, .table .col-actions::before { content: ''; }
+}
+
+@media (max-width: 1100px) {
+  .toolbar { grid-template-columns: 1fr; }
+  .toolbar__filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toolbar__filters .search { grid-column: 1 / -1; }
 }

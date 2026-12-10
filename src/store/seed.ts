@@ -34,7 +34,7 @@ export function buildSeed(now = new Date()): { projects: Project[]; tasks: Task[
     make({ id: 't9', projectId: 'p-estudos', title: 'Praticar prompt engineering', description: 'Testar técnicas de few-shot.', priority: 'baixa', dueDate: null, tags: ['ia'], status: 'todo' }),
     make({ id: 't10', projectId: 'p-estudos', title: 'Ler capítulo de álgebra linear', description: '', priority: 'baixa', dueDate: day(-8), tags: ['estudo'], status: 'done', completedDaysAgo: 6 }),
     make({ id: 't11', projectId: 'p-estudos', title: 'Montar mini projeto com agente de IA', description: 'Usar IA para validar features.', priority: 'alta', dueDate: day(7), tags: ['ia', 'projeto'], status: 'todo' }),
-    make({ id: 't12', projectId: 'p-trabalho', title: 'Documentar componentes compartilhados', description: '', priority: 'media', dueDate: null, tags: ['docs'], status: 'done', completedDaysAgo: 0 }),
+    make({ id: 't12', projectId: 'p-trabalho', title: 'Documentar componentes compartilhados', description: '', priority: 'media', dueDate: null, tags: ['devops'], status: 'done', completedDaysAgo: 0 }),
   ]
   return { projects, tasks }
 }

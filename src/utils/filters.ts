@@ -41,4 +41,4 @@ export function sortTasks(tasks: Task[]): Task[] {
 export const collectTags = (tasks: Task[]) => [...new Set(tasks.flatMap((t) => t.tags))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
 
 export const normalizeTags = (tags: string[]) =>
-  [...new Set(tags.map((t) => t.trim().toLowerCase()).filter(Boolean))]
+  [...new Set(tags.map((t) => t.trim().replace(/,+$/, '').trim().toLowerCase()).filter(Boolean))]
