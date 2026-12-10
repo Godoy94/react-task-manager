@@ -82,7 +82,7 @@ export function ProjectDialog({ project, onClose, onSaved }: Props) {
         </fieldset>
         {project && confirmDelete && (
           <p className="form__error" role="alert">
-            Isso excluirá o projeto e {taskCount} tarefa(s). Clique novamente para confirmar.
+            Isso excluirá o projeto e {taskCount === 1 ? '1 tarefa' : `${taskCount} tarefas`}. Clique novamente para confirmar.
           </p>
         )}
         <footer className="modal__footer">
